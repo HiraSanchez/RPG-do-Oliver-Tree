@@ -40,6 +40,8 @@ Abra `index.html` no Chrome ou Edge. Não é necessário instalar dependências 
 
 O navegador usa `localStorage` para guardar o progresso, separado do arquivo usado pelo terminal. Se o armazenamento estiver bloqueado, o jogo informa a falha.
 
+Na criação do herói, a aparência define o nome exibido da classe e o retrato na ficha e na arena. Por exemplo, a aparência feminina de Mago aparece como Feiticeira. Para acrescentar uma arte, coloque o arquivo em `Imagens/` e preencha `retratos.feminino` ou `retratos.masculino` em [dados.js](../js/dados.js). Um campo vazio exibe “Retrato em breve”. A opção “Padrão da classe” e os saves antigos usam o campo `imagem`.
+
 [Versão hospedada](https://rpg-do-oliver-tree.onrender.com). As alterações locais só aparecem nessa versão depois de publicadas.
 
 ### Publicação no Render

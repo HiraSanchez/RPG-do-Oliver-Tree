@@ -56,6 +56,13 @@ class CriadorPersonagem extends HTMLElement {
                 <label for="nome-personagem">Nome do herói</label>
                 <input type="text" id="nome-personagem" name="nome" maxlength="24" placeholder="Nome do Personagem" autocomplete="off">
 
+                <label for="aparencia-personagem">Aparência</label>
+                <select id="aparencia-personagem" name="aparencia">
+                    <option value="">Padrão da classe</option>
+                    <option value="feminino">Feminina</option>
+                    <option value="masculino">Masculina</option>
+                </select>
+
                 <label for="classe-personagem">Classe</label>
                 <select id="classe-personagem" name="classe">
                     <option value="">Escolha sua classe</option>
@@ -116,7 +123,8 @@ class CriadorPersonagem extends HTMLElement {
         if (campo.type === "number" && campo.value !== "") {
             this.ajustarAtributo(campo.name, parseInt(campo.value) || 0);
         }
-        if (campo.type === "number" || campo.name === "classe") {
+        if (campo.name === "aparencia") this.atualizarNomesDasClasses();
+        if (campo.type === "number" || campo.name === "classe" || campo.name === "aparencia") {
             this.mostrarDica("");
         }
         this.atualizar();
@@ -128,6 +136,19 @@ class CriadorPersonagem extends HTMLElement {
             campo.value = 0;
             this.atualizar();
         }
+    }
+
+    atualizarNomesDasClasses() {
+        const { classe, aparencia } = this.form.elements;
+        for (const opcao of classe.options) {
+            if (opcao.value) opcao.textContent = Heroi.nomeDaClasse(opcao.value, aparencia.value);
+        }
+    }
+
+    montarHeroi(nome, classe, atributos) {
+        const heroi = criarHeroi(nome, classe, atributos);
+        heroi.definirAparencia(this.form.elements.aparencia.value);
+        return heroi;
     }
 
     aoClicar(evento) {
@@ -209,7 +230,7 @@ class CriadorPersonagem extends HTMLElement {
         if (classe === "") {
             botaoRecomendado.title = "Escolha uma classe primeiro";
         } else {
-            botaoRecomendado.title = "Distribuição sugerida para " + classe;
+            botaoRecomendado.title = "Distribuição sugerida para " + Heroi.nomeDaClasse(classe, this.form.elements.aparencia.value);
         }
 
         let descricao = "";
@@ -225,7 +246,7 @@ class CriadorPersonagem extends HTMLElement {
             if (this.personagem !== null) {
                 selo = "Prévia (ainda não criado)";
             }
-            this.mostrarFicha(criarHeroi(nome, classe, atributos), selo);
+            this.mostrarFicha(this.montarHeroi(nome, classe, atributos), selo);
         } else {
             this.saida.hidden = true;
         }
@@ -258,7 +279,7 @@ class CriadorPersonagem extends HTMLElement {
             }
         }
 
-        const novoPersonagem = criarHeroi(nome, classe, atributos);
+        const novoPersonagem = this.montarHeroi(nome, classe, atributos);
         if (!armazenamento.salvar(CHAVE_HEROI_SALVO, novoPersonagem.paraSalvar())) {
             this.mostrarErro("Não foi possível salvar. Permita o armazenamento do navegador e tente novamente.");
             return;
@@ -275,6 +296,8 @@ class CriadorPersonagem extends HTMLElement {
         }
 
         this.form.elements.nome.value = personagem.nome;
+        this.form.elements.aparencia.value = personagem.aparencia;
+        this.atualizarNomesDasClasses();
         this.form.elements.classe.value = personagem.classe;
         this.definirAtributos(personagem.atributos);
         this.atualizar();

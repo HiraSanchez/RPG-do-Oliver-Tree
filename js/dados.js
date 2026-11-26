@@ -102,6 +102,8 @@ const TIPOS_DANO = {
 // ---------------------------------------------------------------------
 const DADOS_HEROIS = {
     "Guerreiro": {
+        nomes: { masculino: "Guerreiro", feminino: "Guerreira" },
+        retratos: { masculino: "Imagens/guerreiro.png", feminino: "" },
         imagem: "Imagens/guerreiro.png",
         descricao: "Linha de frente: muito HP e defesa, dano físico consistente.",
         ataqueBasico: "fisico",
@@ -120,8 +122,10 @@ const DADOS_HEROIS = {
         }
     },
     "Mago": {
+        nomes: { masculino: "Mago", feminino: "Feiticeira" },
+        retratos: { masculino: "", feminino: "Imagens/mago.png" },
         imagem: "Imagens/mago.png",
-        descricao: "Frágil e bocó, mas com o maior dano mágico do jogo.",
+        descricao: "Nyh, a amiga mais bela que o criador do RPG fez recentemente, suas habilidades mágicas são tão excepcionais quanto sua beleza",
         ataqueBasico: "magico",
         danosUsados: ["magico"],
         formulas: {
@@ -138,8 +142,10 @@ const DADOS_HEROIS = {
         }
     },
     "Arqueira": {
-        imagem: "Imagens/dih.png",
-        descricao: "Ágil e precisa: muito crítico e esquiva.",
+        nomes: { masculino: "Arqueiro", feminino: "Arqueira" },
+        retratos: { masculino: "", feminino: "Imagens/arqueiro-feminino.png" },
+        imagem: "Imagens/arqueiro-feminino.png",
+        descricao: "Parceira e melhor amiga do Criador, grandiosa e astuta, com precisão inigualável e inteligência fora da curva..",
         ataqueBasico: "fisico",
         danosUsados: ["fisico", "veneno"],
         formulas: {
@@ -157,7 +163,9 @@ const DADOS_HEROIS = {
         }
     },
     "Paladino": {
-        imagem: "Imagens/paladino.png",
+        nomes: { masculino: "Paladino", feminino: "Paladina" },
+        retratos: { masculino: "Imagens/paladino-masculino.png", feminino: "" },
+        imagem: "Imagens/paladino-masculino.png",
         descricao: "Guerreiro sagrado: resistente e capaz de se curar.",
         ataqueBasico: "fisico",
         danosUsados: ["fisico", "sagrado"],
@@ -176,8 +184,10 @@ const DADOS_HEROIS = {
         }
     },
     "Bardo": {
-        imagem: "Imagens/bardo.png",
-        descricao: "Usa o carisma como arma: magia constante e MP quase infinito.",
+        nomes: { masculino: "Bardo", feminino: "Bardo" },
+        retratos: { masculino: "Imagens/bardo-masculino.png", feminino: "" },
+        imagem: "Imagens/bardo-masculino.png",
+        descricao: "O criador do RPG, infelizmente só sobrou essa classe pra mim, mas não significa que é pouca coisa. Usa o carisma como arma: magia constante e MP quase infinito.",
         ataqueBasico: "magico",
         danosUsados: ["magico"],
         formulas: {
@@ -194,8 +204,16 @@ const DADOS_HEROIS = {
         }
     },
     "Ladino": {
-        imagem: "Imagens/ladino.png",
-        descricao: "Lorena, princesa amada pelo coração do criador deste RPG. Infelizmente, acabei perdendo-a por falhas minhas, mas decidi eternizá-la neste jogo para nunca me esquecer do quanto ela foi especial para mim.",
+        nomes: { masculino: "Ladino", feminino: "Ladina" },
+        retratos: { masculino: "", feminino: "Imagens/ladino-feminino.png" },
+        imagem: "Imagens/ladino-feminino.png",
+descricao: `[ENTITY_???]—QSBTYXVkYWRlIMOpIHVtYSBNYWxkacOnw6Nv, outrora, foi a Rainha mais amada pelo próprio Criador deste jogo. Ele a amou com tamanha intensidade que, não se sentia suficiente e capaz de torná-la feliz, e em seu último ato de devoção, sacrificou os próprios sentimentos para permitir que ela seguisse seu caminho e encontrasse a felicidade, mesmo que longe dele.
+
+Entretanto, seu sacrifício não foi compreendido. Em vez de gratidão, recebeu desprezo.
+
+A Rainha transformou o amor em ódio, julgou a dor daquele que a amava e, diante de seu sofrimento, condenou-o como covarde.
+
+A Ladina Sorrateira,capaz de roubar até o coração do criador, conquista silenciosamente, provoca feridas e desaparece como poeira ao vento, deixando apenas cicatrizes e saudade.`,
         ataqueBasico: "fisico",
         danosUsados: ["fisico", "veneno"],
         formulas: {
@@ -212,8 +230,10 @@ const DADOS_HEROIS = {
         }
     },
     "Druida": {
+        nomes: { masculino: "Druida", feminino: "Druida" },
+        retratos: { masculino: "", feminino: "Imagens/druida.png" },
         imagem: "Imagens/druida.png",
-        descricao: "Manu, pequena e simpática, apaixonada pela natureza e amiga do criador deste RPG.",
+        descricao: "Manu, pequena e simpática, protetora da natureza e amiga do criador deste RPG.",
         ataqueBasico: "magico",
         danosUsados: ["magico", "veneno"],
         formulas: {
@@ -231,6 +251,8 @@ const DADOS_HEROIS = {
         }
     },
     "Bárbaro": {
+        nomes: { masculino: "Bárbaro", feminino: "Valkirya" },
+        retratos: { masculino: "Imagens/barbaro.png", feminino: "" },
         imagem: "Imagens/barbaro.png",
         descricao: "Força bruta: o maior HP e uma habilidade física devastadora, pouca magia.",
         ataqueBasico: "fisico",

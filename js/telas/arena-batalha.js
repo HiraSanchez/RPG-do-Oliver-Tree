@@ -180,7 +180,9 @@ class ArenaBatalha extends HTMLElement {
         cartao.className = "cartao";
         cartao.dataset.hp = combatente.getHp();
         cartao.innerHTML = `
-            <img class="cartao-imagem" src="${combatente.imagem}" alt="" width="120" height="120">
+            ${combatente.imagem
+                ? `<img class="cartao-imagem" src="${escaparHtml(combatente.imagem)}" alt="" width="120" height="120">`
+                : '<span class="retrato-pendente">Retrato em breve</span>'}
             <h3>${escaparHtml(combatente.getTitulo())}</h3>
             ${barra("hp")}
             ${barra("mp")}

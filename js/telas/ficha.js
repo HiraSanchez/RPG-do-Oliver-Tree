@@ -70,7 +70,9 @@ const Ficha = {
         return `
             <article class="ficha">
                 <div class="ficha-imagem">
-                    <img src="${combatente.imagem}" alt="${escaparHtml(combatente.nome)}" loading="lazy" width="200" height="200">
+                    ${combatente.imagem
+                        ? `<img src="${escaparHtml(combatente.imagem)}" alt="${escaparHtml(combatente.nome)}" loading="lazy" width="200" height="200">`
+                        : '<span class="retrato-pendente">Retrato em breve</span>'}
                 </div>
                 <div class="ficha-detalhes">
                     ${htmlSelo}
