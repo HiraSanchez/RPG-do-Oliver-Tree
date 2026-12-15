@@ -27,6 +27,7 @@ class CriadorPersonagem extends HTMLElement {
             this.criar();
         });
 
+        this.atualizarNomesDasClasses();
         this.atualizar();
         this.restaurarSalvo();
     }
@@ -58,9 +59,8 @@ class CriadorPersonagem extends HTMLElement {
 
                 <label for="aparencia-personagem">Aparência</label>
                 <select id="aparencia-personagem" name="aparencia">
-                    <option value="">Padrão da classe</option>
-                    <option value="feminino">Feminina</option>
-                    <option value="masculino">Masculina</option>
+                    <option value="masculino">Masculino</option>
+                    <option value="feminino">Feminino</option>
                 </select>
 
                 <label for="classe-personagem">Classe</label>

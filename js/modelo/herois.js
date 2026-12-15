@@ -22,10 +22,10 @@ class Heroi extends Combatente {
         }
         const dados = DADOS_HEROIS[classe];
         const estatisticas = Heroi.calcularEstatisticas(classe, atributos, nivel);
-        super(nome, dados.imagem, nivel, estatisticas, dados.ataqueBasico);
+        super(nome, dados.retratos[dados.aparenciaInicial], nivel, estatisticas, dados.ataqueBasico);
 
         this.classe = classe;
-        this.aparencia = "";
+        this.aparencia = dados.aparenciaInicial;
         this.#atributos = Object.freeze({ ...atributos });
         this.#xp = xp;
     }
@@ -39,9 +39,9 @@ class Heroi extends Combatente {
     }
 
     definirAparencia(aparencia) {
-        this.aparencia = aparencia === "masculino" || aparencia === "feminino" ? aparencia : "";
         const dados = DADOS_HEROIS[this.classe];
-        this.imagem = this.aparencia ? dados.retratos[this.aparencia] : dados.imagem;
+        this.aparencia = aparencia === "masculino" || aparencia === "feminino" ? aparencia : dados.aparenciaInicial;
+        this.imagem = dados.retratos[this.aparencia];
     }
 
     // Fórmula: valor base + (atributo x ganho por ponto).

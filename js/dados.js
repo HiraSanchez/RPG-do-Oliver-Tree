@@ -103,8 +103,8 @@ const TIPOS_DANO = {
 const DADOS_HEROIS = {
     "Guerreiro": {
         nomes: { masculino: "Guerreiro", feminino: "Guerreira" },
-        retratos: { masculino: "Imagens/guerreiro.png", feminino: "" },
-        imagem: "Imagens/guerreiro.png",
+        retratos: { masculino: "Imagens/guerreiro-masculino.png", feminino: "Imagens/guerreiro-feminino.png" },
+        aparenciaInicial: "masculino",
         descricao: "Linha de frente: muito HP e defesa, dano físico consistente.",
         ataqueBasico: "fisico",
         danosUsados: ["fisico"],
@@ -123,8 +123,8 @@ const DADOS_HEROIS = {
     },
     "Mago": {
         nomes: { masculino: "Mago", feminino: "Feiticeira" },
-        retratos: { masculino: "", feminino: "Imagens/mago.png" },
-        imagem: "Imagens/mago.png",
+        retratos: { masculino: "Imagens/mago.png", feminino: "Imagens/feiticeira.png" },
+        aparenciaInicial: "feminino",
         descricao: "Nyh, a amiga mais bela que o criador do RPG fez recentemente, suas habilidades mágicas são tão excepcionais quanto sua beleza",
         ataqueBasico: "magico",
         danosUsados: ["magico"],
@@ -143,8 +143,8 @@ const DADOS_HEROIS = {
     },
     "Arqueira": {
         nomes: { masculino: "Arqueiro", feminino: "Arqueira" },
-        retratos: { masculino: "", feminino: "Imagens/arqueiro-feminino.png" },
-        imagem: "Imagens/arqueiro-feminino.png",
+        retratos: { masculino: "Imagens/arqueiro-masculino.png", feminino: "Imagens/arqueiro-feminino.png" },
+        aparenciaInicial: "feminino",
         descricao: "Parceira e melhor amiga do Criador, grandiosa e astuta, com precisão inigualável e inteligência fora da curva..",
         ataqueBasico: "fisico",
         danosUsados: ["fisico", "veneno"],
@@ -164,8 +164,8 @@ const DADOS_HEROIS = {
     },
     "Paladino": {
         nomes: { masculino: "Paladino", feminino: "Paladina" },
-        retratos: { masculino: "Imagens/paladino-masculino.png", feminino: "" },
-        imagem: "Imagens/paladino-masculino.png",
+        retratos: { masculino: "Imagens/paladino-masculino.png", feminino: "Imagens/paladino-feminino.png" },
+        aparenciaInicial: "masculino",
         descricao: "Guerreiro sagrado: resistente e capaz de se curar.",
         ataqueBasico: "fisico",
         danosUsados: ["fisico", "sagrado"],
@@ -185,8 +185,8 @@ const DADOS_HEROIS = {
     },
     "Bardo": {
         nomes: { masculino: "Bardo", feminino: "Bardo" },
-        retratos: { masculino: "Imagens/bardo-masculino.png", feminino: "" },
-        imagem: "Imagens/bardo-masculino.png",
+        retratos: { masculino: "Imagens/bardo-masculino.png", feminino: "Imagens/bardo-feminino.png" },
+        aparenciaInicial: "masculino",
         descricao: "O criador do RPG, infelizmente só sobrou essa classe pra mim, mas não significa que é pouca coisa. Usa o carisma como arma: magia constante e MP quase infinito.",
         ataqueBasico: "magico",
         danosUsados: ["magico"],
@@ -205,8 +205,8 @@ const DADOS_HEROIS = {
     },
     "Ladino": {
         nomes: { masculino: "Ladino", feminino: "Ladina" },
-        retratos: { masculino: "", feminino: "Imagens/ladino-feminino.png" },
-        imagem: "Imagens/ladino-feminino.png",
+        retratos: { masculino: "Imagens/ladino-masculino.png", feminino: "Imagens/ladino-feminino.png" },
+        aparenciaInicial: "feminino",
 descricao: `[ENTITY_???]—QSBTYXVkYWRlIMOpIHVtYSBNYWxkacOnw6Nv, outrora, foi a Rainha mais amada pelo próprio Criador deste jogo. Ele a amou com tamanha intensidade que, não se sentia suficiente e capaz de torná-la feliz, e em seu último ato de devoção, sacrificou os próprios sentimentos para permitir que ela seguisse seu caminho e encontrasse a felicidade, mesmo que longe dele.
 
 Entretanto, seu sacrifício não foi compreendido. Em vez de gratidão, recebeu desprezo.
@@ -231,8 +231,8 @@ A Ladina Sorrateira,capaz de roubar até o coração do criador, conquista silen
     },
     "Druida": {
         nomes: { masculino: "Druida", feminino: "Druida" },
-        retratos: { masculino: "", feminino: "Imagens/druida.png" },
-        imagem: "Imagens/druida.png",
+        retratos: { masculino: "Imagens/druida-masculino.png", feminino: "Imagens/druida-feminino.png" },
+        aparenciaInicial: "feminino",
         descricao: "Manu, pequena e simpática, protetora da natureza e amiga do criador deste RPG.",
         ataqueBasico: "magico",
         danosUsados: ["magico", "veneno"],
@@ -252,8 +252,8 @@ A Ladina Sorrateira,capaz de roubar até o coração do criador, conquista silen
     },
     "Bárbaro": {
         nomes: { masculino: "Bárbaro", feminino: "Valkirya" },
-        retratos: { masculino: "Imagens/barbaro.png", feminino: "" },
-        imagem: "Imagens/barbaro.png",
+        retratos: { masculino: "Imagens/barbaro.png", feminino: "Imagens/valkirya.png" },
+        aparenciaInicial: "masculino",
         descricao: "Força bruta: o maior HP e uma habilidade física devastadora, pouca magia.",
         ataqueBasico: "fisico",
         danosUsados: ["fisico"],
