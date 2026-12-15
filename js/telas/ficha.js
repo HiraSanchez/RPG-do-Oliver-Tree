@@ -5,7 +5,7 @@
 // =====================================================================
 
 const Ficha = {
-    html: function (combatente, selo = "") {
+    html: function (combatente, selo = "", aparenciaHeroi) {
         // Uma linha "Nome: valor" da ficha (sem os efeitos de batalha)
         function linha(estatistica, sufixo = "") {
             const valor = Math.round(Math.min(combatente.getStatBase(estatistica), limiteEstatistica(estatistica)) * 100) / 100;
@@ -18,7 +18,8 @@ const Ficha = {
             }
             let html = "";
             for (const item of itens) {
-                html += "<li>" + escaparHtml(item) + "</li>";
+                const nome = combatente instanceof Monstro ? Heroi.nomeDaClasse(item, aparenciaHeroi) : item;
+                html += "<li>" + escaparHtml(nome) + "</li>";
             }
             return html;
         }

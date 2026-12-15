@@ -12,7 +12,8 @@ function executar(input, args = []) {
     assert.equal(r.status, 0, r.stderr || r.error?.message);
     return r.stdout;
 }
-const saida = executar('Teste\n1\n1\n1\n1\n2\n2\n4\na\nn\n');
+assert.match(executar('Teste\n2\n1\n0\n'), /Teste — Mago · Nível 1/);
+const saida = executar('n\nTeste\n1\n1\n1\n1\n2\n2\n4\na\nn\n');
 assert.match(saida, /Ação indisponível/);
 assert.match(saida, /Resultado: vitoria/);
 assert.match(saida, /bebe uma poção/);

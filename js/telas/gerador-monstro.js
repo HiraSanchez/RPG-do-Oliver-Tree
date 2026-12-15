@@ -94,7 +94,7 @@ class GeradorMonstro extends HTMLElement {
 
     mostrarFicha(selo) {
         this.saida.hidden = false;
-        this.saida.innerHTML = Ficha.html(this.monstro, selo) +
+        this.saida.innerHTML = Ficha.html(this.monstro, selo, this.heroi?.aparencia) +
             '<a class="link-passo" href="batalha.html">Próximo passo: ir para a batalha ⚔</a>';
     }
 

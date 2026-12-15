@@ -71,6 +71,11 @@ async function main() {
                 } while (erro);
             }
             heroi = g.criarHeroi(nome, classe, atributos);
+            // No terminal, a ficha deve usar o mesmo nome escolhido na lista.
+            const nomes = g.DADOS_HEROIS[classe].nomes;
+            if (nomes[heroi.aparencia] !== classe) {
+                heroi.definirAparencia(nomes.masculino === classe ? 'masculino' : 'feminino');
+            }
             salvar(heroi);
         }
         const rng = new g.Sorteio();
